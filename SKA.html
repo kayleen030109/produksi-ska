@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Produksi Perusahaan</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <div class="logo">
+                <img src="logo.png" alt="Logo Surya Karya Agung">
+
+                <div>
+                    <h1>SURYA KARYA AGUNG</h1>
+                    <p>PRODUCTION MANAGEMENT SYSTEM</p>
+                </div>
+            </div>
+
+        </header>
+
+        <main>
+            <div class="title">
+                <h2>Data Produksi Barang</h2>
+                <p>Kelola data produksi dan harga barang perusahaan.</p>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama Barang</th>
+                            <th>Jumlah Produksi</th>
+                            <th>Harga Barang (Rp)</th>
+                            <th>Total Harga (Rp)</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabelBarang">
+                        <tr>
+                            <td>1</td>
+                            <td>
+                                <input type="text" placeholder="Nama barang">
+                            </td>
+                            <td>
+                                <input type="number" min="0" placeholder="Jumlah" class="jumlah">
+                            </td>
+                            <td>
+                                <input type="number" min="0" placeholder="Harga" class="harga">
+                            </td>
+                            <td class="total">Rp 0</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="buttons">
+                <button class="add" onclick="tambahBaris()">
+                    + Tambah Barang
+                </button>
+                <button class="reset" onclick="resetTabel()">
+                    Reset Tabel
+                </button>
+            </div>
+
+            <div class="summary">
+                <span>Total Keseluruhan</span>
+                <h2 id="grandTotal">Rp 0</h2>
+            </div>
+
+        </main>
+
+        <footer>
+            © 2026 Surya Karya Agung | All Rights Reserved
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
