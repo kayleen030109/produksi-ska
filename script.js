@@ -1,5 +1,5 @@
 
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxtXTOCALR2kQ_rm8F5p5FU-ZAPG5w6qOYedIX0X43vOqpP9C6sBVArIeuCRXmtI-Jr/exec";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyWiylZUe1BIumYKqH6BqE-gZZrB-JE1uBDnwAoMi_T_oAs1NpdTXJtCtqUZthpO2Zc/exec";
 
 function hitungTotal() {
     const baris = document.querySelectorAll("#tabelBarang tr");
@@ -70,14 +70,19 @@ async function simpanData(event) {
     });
 
     try {
-        await fetch(GOOGLE_SCRIPT_URL, {
-            method: "POST",
-            body: data
-        });
+       const response = await fetch(GOOGLE_SCRIPT_URL, {
+    method: "POST",
+    body: data
+});
 
-        alert("Permintaan penyimpanan sudah dikirim. Periksa Google Sheets untuk memastikan data masuk.");
+const hasil = await response.text();
 
-        resetTabel();
+if (hasil.trim() !== "BERHASIL") {
+    throw new Error(hasil);
+}
+
+alert("Data berhasil disimpan ke Google Sheets!");
+resetTabel();
 
     } catch (error) {
         alert("Gagal mengirim data. Periksa koneksi internet dan URL Apps Script.");
