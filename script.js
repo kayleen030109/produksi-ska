@@ -5,7 +5,7 @@
 ================================= */
 
 // GANTI DENGAN URL WEB APP GOOGLE APPS SCRIPT
-const GOOGLE_SCRIPT_URL = "MASUKKAN_URL_EXEC_KAMU";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby1O-5uUZAQkBLrNQM-Zz7JZTuVGh-AXNnf1yKG6lzW0dAyUFKxBkx4HT6cz-ACYWzz/exec";
 
 
 /* =================================
