@@ -1,10 +1,13 @@
+
 <!DOCTYPE html>
 <html lang="id">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Data Produksi Perusahaan</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -24,67 +27,102 @@
         </header>
 
         <main>
+
             <div class="title">
                 <h2>Data Produksi Barang</h2>
                 <p>Kelola data produksi dan harga barang perusahaan.</p>
             </div>
 
-            <form
-                action="https://script.google.com/macros/s/AKfycby1O-5uUZAQkBLrNQM-Zz7JZTuVGh-AXNnf1yKG6lzW0dAyUFKxBkx4HT6cz-ACYWzz/exec"
-                method="POST" target="hasilSimpan">
-            </form>
-            <iframe name="hasilSimpan" style="display:none;">
-            </iframe>
+            <form id="formProduksi">
 
-            <div class="table-container">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>No</th>
-                            <th>Nama Barang</th>
-                            <th>Jumlah Produksi</th>
-                            <th>Harga Barang (Rp)</th>
-                            <th>Total Harga (Rp)</th>
-                        </tr>
-                    </thead>
+                <div class="table-container">
 
-                    <tbody id="tabelBarang">
-                        <tr>
-                            <td>1</td>
-                            <td>
-                                <input type="text" name="nama_barang[]" placeholder="Nama barang" required>
-                            </td>
-                            <td>
-                                <input type="number" name="jumlah[]" min="0" placeholder="Jumlah" class="jumlah"
-                                    required>
-                            </td>
-                            <td>
-                                <input type="number" name="harga[]" min="0" placeholder="Harga" class="harga" required>
-                            </td>
-                            <td class="total">Rp 0</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama Barang</th>
+                                <th>Jumlah Produksi</th>
+                                <th>Harga Barang (Rp)</th>
+                                <th>Total Harga (Rp)</th>
+                            </tr>
+                        </thead>
 
-            <div class="buttons">
-                <button type="button" class="add" onclick="tambahBaris()">
-                    + Tambah Barang
-                </button>
+                        <tbody id="tabelBarang">
 
-                <button type="button" class="reset" onclick="resetTabel()">
-                    Reset Tabel
-                </button>
+                            <tr>
+                                <td>1</td>
 
-                <button type="submit" class="save">
-    Simpan Data
-</button>
-            </div>
+                                <td>
+                                    <input
+                                        type="text"
+                                        name="nama_barang[]"
+                                        placeholder="Nama barang"
+                                        required>
+                                </td>
 
-            <div class="summary">
-                <span>Total Keseluruhan</span>
-                <h2 id="grandTotal">Rp 0</h2>
-            </div>
+                                <td>
+                                    <input
+                                        type="number"
+                                        name="jumlah[]"
+                                        min="1"
+                                        placeholder="Jumlah"
+                                        class="jumlah"
+                                        required>
+                                </td>
+
+                                <td>
+                                    <input
+                                        type="number"
+                                        name="harga[]"
+                                        min="0"
+                                        placeholder="Harga"
+                                        class="harga"
+                                        required>
+                                </td>
+
+                                <td class="total">Rp 0</td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <div class="buttons">
+
+                    <button
+                        type="button"
+                        class="add"
+                        onclick="tambahBaris()">
+                        + Tambah Barang
+                    </button>
+
+                    <button
+                        type="button"
+                        class="reset"
+                        onclick="resetTabel()">
+                        Reset Tabel
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="save">
+                        Simpan Data
+                    </button>
+
+                    <button
+                        type="button"
+                        onclick="cetakData()">
+                        Cetak Data
+                    </button>
+
+                </div>
+
+                <div class="summary">
+                    <span>Total Keseluruhan</span>
+                    <h2 id="grandTotal">Rp 0</h2>
+                </div>
 
             </form>
 
@@ -99,5 +137,4 @@
     <script src="script.js"></script>
 
 </body>
-
 </html>
