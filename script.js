@@ -1,5 +1,5 @@
 
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyWiylZUe1BIumYKqH6BqE-gZZrB-JE1uBDnwAoMi_T_oAs1NpdTXJtCtqUZthpO2Zc/exec";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby1O-5uUZAQkBLrNQM-Zz7JZTuVGh-AXNnf1yKG6lzW0dAyUFKxBkx4HT6cz-ACYWzz/exec";
 
 function hitungTotal() {
     const baris = document.querySelectorAll("#tabelBarang tr");
