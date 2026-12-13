@@ -21,7 +21,6 @@
                     <p>PRODUCTION MANAGEMENT SYSTEM</p>
                 </div>
             </div>
-
         </header>
 
         <main>
@@ -29,6 +28,13 @@
                 <h2>Data Produksi Barang</h2>
                 <p>Kelola data produksi dan harga barang perusahaan.</p>
             </div>
+
+            <form
+                action="https://script.google.com/macros/s/AKfycbxtXTOCALR2kQ_rm8F5p5FU-ZAPG5w6qOYedIX0X43vOqpP9C6sBVArIeuCRXmtI-Jr/exec"
+                method="POST" target="hasilSimpan">
+            </form>
+            <iframe name="hasilSimpan" style="display:none;">
+            </iframe>
 
             <div class="table-container">
                 <table>
@@ -46,18 +52,14 @@
                         <tr>
                             <td>1</td>
                             <td>
-                                <input type="text" placeholder="Nama barang">
+                                <input type="text" name="nama_barang[]" placeholder="Nama barang" required>
                             </td>
                             <td>
-                                <input type="number" min="0" placeholder="Jumlah" class="jumlah">
+                                <input type="number" name="jumlah[]" min="0" placeholder="Jumlah" class="jumlah"
+                                    required>
                             </td>
                             <td>
-                               
-<input type="text"
-       placeholder="Harga"
-       class="harga"
-       inputmode="numeric">
-
+                                <input type="number" name="harga[]" min="0" placeholder="Harga" class="harga" required>
                             </td>
                             <td class="total">Rp 0</td>
                         </tr>
@@ -65,34 +67,26 @@
                 </table>
             </div>
 
-           
-<div class="buttons">
-    <button class="add" onclick="tambahBaris()">
-        + Tambah Barang
-    </button>
+            <div class="buttons">
+                <button type="button" class="add" onclick="tambahBaris()">
+                    + Tambah Barang
+                </button>
 
-    <button class="save" onclick="simpanData()">
-        Simpan Data
-    </button>
+                <button type="button" class="reset" onclick="resetTabel()">
+                    Reset Tabel
+                </button>
 
-    <button class="load" onclick="muatData()">
-        Muat Data
-    </button>
-
-    <button class="print" onclick="window.print()">
-        Print Data
-    </button>
-
-    <button class="reset" onclick="resetTabel()">
-        Reset Tabel
-    </button>
-</div>
-
+                <button type="submit" class="save">
+                    Simpan Data
+                </button>
+            </div>
 
             <div class="summary">
                 <span>Total Keseluruhan</span>
                 <h2 id="grandTotal">Rp 0</h2>
             </div>
+
+            </form>
 
         </main>
 
@@ -103,6 +97,7 @@
     </div>
 
     <script src="script.js"></script>
+
 </body>
 
 </html>
